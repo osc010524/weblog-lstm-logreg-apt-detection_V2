@@ -69,6 +69,7 @@ Attack / Normal
 
 ## 📊 Dataset
 
+* DataSet : https://ctas.krcert.or.kr/index
 * Source: IDS / WAF 로그 통합 데이터
 * 주요 컬럼:
 
