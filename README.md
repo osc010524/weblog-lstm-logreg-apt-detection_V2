@@ -2,9 +2,11 @@
 
 ## 📌 Overview
 
-본 프로젝트는 웹 로그(Web Log)를 기반으로 **지능형 지속 공격(Advanced Persistent Threat, APT)**을 탐지하기 위한 머신러닝 기반 탐지 시스템이다.
+본 프로젝트는 웹 로그(Web Log)를 기반으로 지능형 지속 공격(Advanced Persistent Threat, APT)을 탐지하기 위한 머신러닝 기반 탐지 시스템이다.
 
-BERT 임베딩을 활용한 특징 추출과 Logistic Regression, LSTM을 결합한 **하이브리드 모델 구조**를 통해 공격 유형(method)과 공격 여부(label_attack)를 단계적으로 분류한다.
+BERT 임베딩을 활용한 특징 추출과 Logistic Regression, LSTM을 결합한 하이브리드 모델 구조를 통해 공격 유형(method)과 공격 여부(label_attack)를 단계적으로 분류한다.
+
+DataSet : https://ctas.krcert.or.kr/index
 
 ---
 
