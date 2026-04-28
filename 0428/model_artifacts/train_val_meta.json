@@ -1,0 +1,35 @@
+{
+  "train_rows": 310,
+  "val_rows": 104,
+  "pipeline": [
+    "BERT(CLS)",
+    "Stage1: LR -> method",
+    "Stage2: [CLS + onehot(pred_method) + onehot(__source__)] -> LR -> label_attack"
+  ],
+  "model_name": "klue/bert-base",
+  "params": {
+    "MAX_LEN": 128,
+    "BATCH": 64,
+    "SEED": 42,
+    "DEVICE": "cpu"
+  },
+  "feature_dims": {
+    "cls_dim": 768,
+    "method_onehot_dim": 19,
+    "source_onehot_dim": 2,
+    "stage2_total_dim": 789
+  },
+  "columns": {
+    "text": "payload",
+    "stage1_target": "method",
+    "stage2_target": "label_attack",
+    "source_feature": "__source__"
+  },
+  "cache": "0428/cache_payload_cls_embeds_trainval.npz",
+  "artifacts": {
+    "stage1_method_lr": "0428/model_artifacts/stage1_method_lr.joblib",
+    "stage2_label_attack_lr": "0428/model_artifacts/stage2_label_attack_lr.joblib",
+    "method_encoder": "0428/model_artifacts/stage2_method_onehot_encoder.joblib",
+    "source_encoder": "0428/model_artifacts/stage2_source_onehot_encoder.joblib"
+  }
+}

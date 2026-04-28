@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+
+mnt/data/
+*.xlsx
+*.csv
+
+*.pt
+*.joblib
+*.npz
+
+.idea/
+.vscode/
