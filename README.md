@@ -28,6 +28,8 @@ LSTM / Logistic Regression → Attack Classification
 Attack / Normal
 ```
 
+![Pipeline](ICT3.drawio.png)
+
 ---
 
 ## ⚙️ Key Features
