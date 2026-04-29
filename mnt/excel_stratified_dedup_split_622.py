@@ -106,24 +106,26 @@ for col in REQUIRED_COLS:
 # =========================
 # 중복 제거
 # =========================
-print("\n[6] 중복 제거")
+print("\n[6] 중복 제거 하지 않음")
 
-before_dedup = len(df)
+# print("\n[6] 중복 제거")
 
-combined = df["__source__"] + "__" + df["payload"]
-df["__hash__"] = [
-    hashlib.md5(x.encode("utf-8")).hexdigest()
-    for x in combined
-]
+# before_dedup = len(df)
 
-dup_count = df["__hash__"].duplicated().sum()
-print(f"중복 행 수: {dup_count}")
+# combined = df["__source__"] + "__" + df["payload"]
+# df["__hash__"] = [
+#     hashlib.md5(x.encode("utf-8")).hexdigest()
+#     for x in combined
+# ]
 
-df = df.drop_duplicates("__hash__").reset_index(drop=True)
+# dup_count = df["__hash__"].duplicated().sum()
+# print(f"중복 행 수: {dup_count}")
 
-after_dedup = len(df)
-print(f"중복 제거 후 데이터 수: {after_dedup}")
-print(f"중복 제거로 제거된 수: {before_dedup - after_dedup}")
+# df = df.drop_duplicates("__hash__").reset_index(drop=True)
+
+# after_dedup = len(df)
+# print(f"중복 제거 후 데이터 수: {after_dedup}")
+# print(f"중복 제거로 제거된 수: {before_dedup - after_dedup}")
 
 # =========================
 # 클래스 분포 출력

@@ -1,0 +1,56 @@
+{
+  "train_rows": 565,
+  "val_rows": 189,
+  "train_sequences": 556,
+  "val_sequences": 180,
+  "pipeline": [
+    "BERT(CLS)",
+    "Stage1: LR -> method",
+    "Stage2: [CLS + onehot(pred_method) + onehot(__source__) + scaled_log_time] -> Sequence Window -> LSTM -> label_attack"
+  ],
+  "model_name": "klue/bert-base",
+  "params": {
+    "MAX_LEN": 128,
+    "BATCH": 64,
+    "SEED": 42,
+    "DEVICE": "cpu",
+    "SEQ_LEN": 10,
+    "SEQ_STRIDE": 1,
+    "LSTM_HIDDEN_DIM": 128,
+    "LSTM_NUM_LAYERS": 2,
+    "LSTM_DROPOUT": 0.2,
+    "EPOCHS": 10,
+    "LR": 0.001,
+    "TRAIN_BATCH_SIZE": 256
+  },
+  "feature_dims": {
+    "cls_dim": 768,
+    "method_onehot_dim": 7,
+    "source_onehot_dim": 2,
+    "time_dim": 1,
+    "step_total_dim": 778,
+    "lstm_input_dim": 778
+  },
+  "columns": {
+    "text": "payload",
+    "stage1_target": "method",
+    "stage2_target": "label_attack",
+    "source_feature": "__source__",
+    "time_feature": "event_time"
+  },
+  "time_feature_processing": {
+    "base_time": "2021-12-09 17:06:34",
+    "seconds_since_base": true,
+    "log1p": true,
+    "standard_scaler_fit_on": "train"
+  },
+  "cache": "0428/cache_payload_cls_embeds_trainval.npz",
+  "artifacts": {
+    "stage1_method_lr": "0428/model_artifacts_lstm/stage1_method_lr.joblib",
+    "stage2_lstm": "0428/model_artifacts_lstm/stage2_label_attack_lstm.pt",
+    "method_encoder": "0428/model_artifacts_lstm/stage2_method_onehot_encoder.joblib",
+    "source_encoder": "0428/model_artifacts_lstm/stage2_source_onehot_encoder.joblib",
+    "time_scaler": "0428/model_artifacts_lstm/stage2_time_scaler.joblib",
+    "label_encoder": "0428/model_artifacts_lstm/stage2_label_attack_label_encoder.joblib"
+  }
+}

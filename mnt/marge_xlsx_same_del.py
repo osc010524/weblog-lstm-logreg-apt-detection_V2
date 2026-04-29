@@ -19,7 +19,14 @@ df_ids["__source__"] = "IDS"
 
 # ====== 4️⃣ 소스별 중복 제거 ======
 # 기본 키 후보: payload가 있으면 payload 기준, 없으면 전체 컬럼 기준
-KEY_CANDIDATES = ["payload"]  # 필요 시 ["payload", "request", "message"] 등 확장 가능
+# 필요 시 ["payload", "request", "message"] 등 확장 가능
+KEY_CANDIDATES = [
+        "payload",
+        "method",
+        "label_attack",
+        "__source__",
+        "event_time"
+    ]
 
 def drop_dups_per_source(df: pd.DataFrame, source_name: str) -> pd.DataFrame:
     df = df.copy()
