@@ -93,6 +93,8 @@ Stage1의 결과를 활용하여 시퀀스 기반 분류 수행
 [CLS + onehot(pred_method) + onehot(__source__) + scaled_log_time]
 ```
 
+![Pipline](ICT3.drawio.png)
+
 ### Feature Dimension
 
 | Feature          | Dimension |
@@ -163,46 +165,6 @@ Macro-F1  : 0.8330
 
 ---
 
-## How to Run
-
-### 1. 환경 설정
-
-```bash
-pip install -r requirements.txt
-```
-
-### 2. 데이터 전처리
-
-```bash
-python preprocessing.py
-```
-
-### 3. Stage1 (LR)
-
-```bash
-python train_lr.py
-```
-
-### 4. Stage2 (LSTM)
-
-```bash
-python train_lstm.py
-```
-
----
-
-## Saved Artifacts
-
-```text
-0428/model_artifacts_lstm
-```
-
-* LSTM 모델
-* Label Encoder
-* Time Scaler
-* 기타 전처리 객체
-
----
 
 ## Limitations
 
